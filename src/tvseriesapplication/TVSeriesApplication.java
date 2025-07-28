@@ -6,17 +6,17 @@
 
 package tvseriesapplication;
 import java.util.Scanner;
+import java.util.ArrayList;
+
 /**
  *
  * @author aaron
  */
 public class TVSeriesApplication {
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String[] args) {
+    ArrayList<SeriesModel> SeriesModels = new ArrayList<>();
     
+    public static void main(String[] args) {
+        
         Menu();
         
     }
@@ -38,6 +38,11 @@ public class TVSeriesApplication {
             System.out.println("(4) Delete a series.");
             System.out.println("(5) Print series report - 2025");
             System.out.println("(6) Exit Application.");
+            
+            String MenuChoice = Scan.nextLine();
+            if (MenuChoice.equals("1")){
+                CaptureSeries();
+            }
 
         }
         else{
@@ -45,5 +50,33 @@ public class TVSeriesApplication {
         }
         
     }
+    
+    public static void CaptureSeries(){
+        Scanner CaptureScan = new Scanner(System.in);
+        
+        System.out.println("CAPTURE A NEW SERIES");
+        System.out.print("**************************************************\n");
+        System.out.println("Enter the Series ID: ");
+        String SeriesID = CaptureScan.nextLine();
+        System.out.println("Enter the Series Name: ");
+        String SeriesName = CaptureScan.nextLine();
+        System.out.println("Enter the Series age restriction: ");
+        String SeriesAge = CaptureScan.nextLine();
+        
+        //continuously prompting user to input valid age restriction until valid
+        //TODO: use regex to check the input contains only numbers
+        while (!((Integer.parseInt(SeriesAge) <= 18) && (Integer.parseInt(SeriesAge) > 2))){
+            System.out.println("You have entered an invalid Series Age!!! "); 
+            System.out.println("Please re-enter a valid series age>> ");
+            SeriesAge = CaptureScan.nextLine();
+        }
+        
+        System.out.println("Enter the number of episodes for " + SeriesName + ":");
+        int NumEpisodes = CaptureScan.nextInt();
+        
+        
+        
+    }
+    
     
 }

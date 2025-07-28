@@ -1,0 +1,20 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package tvseriesapplication;
+
+/**
+ *
+ * @author aaron
+ */
+
+//Check with lecturer about these all being strings
+public class SeriesModel {
+    
+    public String SeriesId;
+    public String SeriesName;
+    public String SeriesAge;
+    public String SeriesNumberOfEpisodes;
+   
+}
