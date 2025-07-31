@@ -45,6 +45,9 @@ public class TVSeriesApplication {
             }
 
         }
+        else if(Scan.nextLine().equals("2")){
+            
+        }
         else{
             System.out.println("Exiting Application...");
         }
@@ -72,11 +75,12 @@ public class TVSeriesApplication {
         }
         
         System.out.println("Enter the number of episodes for " + SeriesName + ":");
-        int NumEpisodes = CaptureScan.nextInt();
+        String NumEpisodes = CaptureScan.nextLine();
         
+        SeriesModel Series = new SeriesModel(SeriesID, SeriesName, SeriesAge, NumEpisodes);
+        System.out.println("Series processed successfully!!!");   
         
-        
-    }
+    } 
     
     
 }
