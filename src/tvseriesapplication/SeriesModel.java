@@ -26,6 +26,20 @@ public class SeriesModel {
         
     }
     
+    public String getSeriesId() {
+        return SeriesId;
+    }
+    
+    public String getSeriesName() {
+        return SeriesName;
+    }
+
+    public String getSeriesAge() {
+        return SeriesAge;
+    }
+
+    public String getSeriesNumberOfEpisodes() {
+        return SeriesNumberOfEpisodes;
+    }
+       
 }
-
-

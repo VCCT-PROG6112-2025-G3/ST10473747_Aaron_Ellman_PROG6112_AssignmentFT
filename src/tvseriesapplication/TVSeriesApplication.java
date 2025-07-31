@@ -13,7 +13,7 @@ import java.util.ArrayList;
  * @author aaron
  */
 public class TVSeriesApplication {
-    ArrayList<SeriesModel> SeriesModels = new ArrayList<>();
+    static ArrayList<SeriesModel> SeriesModels = new ArrayList<>();
     
     public static void main(String[] args) {
         
@@ -81,6 +81,25 @@ public class TVSeriesApplication {
         System.out.println("Series processed successfully!!!");   
         
     } 
+    
+    public static void findSeries(){
+        Scanner scanID = new Scanner(System.in);
+        System.out.println("Enter an ID of a series to search for: ");
+        
+        String SearchID = scanID.nextLine();
+        
+        for(SeriesModel series: SeriesModels){
+            if (SearchID.equals(series.getSeriesId())){
+                System.out.println("Series Found! ");
+                System.out.println("Series Details: ");
+                
+                System.out.println("Series Name: " + series.getSeriesName());
+                System.out.println("Age restriction for " + series.getSeriesName() + ": " + series.getSeriesName());
+                System.out.println("There are " + series.getSeriesNumberOfEpisodes() + " for " + series.getSeriesName());
+            }
+        }
+        
+    }
     
     
 }
