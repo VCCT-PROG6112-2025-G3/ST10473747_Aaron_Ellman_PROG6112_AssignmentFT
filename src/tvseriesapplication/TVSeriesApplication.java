@@ -22,13 +22,16 @@ public class TVSeriesApplication {
     }
     
     public static void Menu(){
+        boolean running = true;
         Scanner Scan = new Scanner(System.in);
         
         //Printing the menu to the user
         System.out.println("LATEST SERIES - 2025");
         System.out.print("**************************************************\n");
-        System.out.println("Enter (1) to launch menu or any other key to exit.");
         
+        
+        while(running){
+            System.out.println("Enter (1) to launch menu or any other key to exit.");
         if(Scan.nextLine().equals("1")){
             System.out.println("Please Select One of the following menu items:");
             
@@ -43,15 +46,19 @@ public class TVSeriesApplication {
             if (MenuChoice.equals("1")){
                 CaptureSeries();
             }
+            else if(MenuChoice.equals("2")){
+                findSeries();
+            }
 
-        }
-        else if(Scan.nextLine().equals("2")){
-            
         }
         else{
             System.out.println("Exiting Application...");
+            running = false;
+                    
+            System.exit(0);
         }
         
+    }
     }
     
     public static void CaptureSeries(){
@@ -77,14 +84,15 @@ public class TVSeriesApplication {
         System.out.println("Enter the number of episodes for " + SeriesName + ":");
         String NumEpisodes = CaptureScan.nextLine();
         
-        SeriesModel Series = new SeriesModel(SeriesID, SeriesName, SeriesAge, NumEpisodes);
+        SeriesModel newSeries = new SeriesModel(SeriesID, SeriesName, SeriesAge, NumEpisodes);
+        SeriesModels.add(newSeries);
         System.out.println("Series processed successfully!!!");   
         
     } 
     
     public static void findSeries(){
-        Scanner scanID = new Scanner(System.in);
         System.out.println("Enter an ID of a series to search for: ");
+        Scanner scanID = new Scanner(System.in);
         
         String SearchID = scanID.nextLine();
         
@@ -94,8 +102,8 @@ public class TVSeriesApplication {
                 System.out.println("Series Details: ");
                 
                 System.out.println("Series Name: " + series.getSeriesName());
-                System.out.println("Age restriction for " + series.getSeriesName() + ": " + series.getSeriesName());
-                System.out.println("There are " + series.getSeriesNumberOfEpisodes() + " for " + series.getSeriesName());
+                System.out.println("Age restriction for " + series.getSeriesName() + ": " + series.getSeriesAge());
+                System.out.println("There are " + series.getSeriesNumberOfEpisodes() + " episodes for " + series.getSeriesName() + ".");
             }
         }
         
