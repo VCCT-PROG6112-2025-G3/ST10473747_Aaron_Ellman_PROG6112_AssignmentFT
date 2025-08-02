@@ -91,21 +91,28 @@ public class TVSeriesApplication {
     } 
     
     public static void findSeries(){
-        System.out.println("Enter an ID of a series to search for: ");
+        boolean found = false;
+        System.out.println("Enter the series id to search: ");
+        System.out.println("-".repeat(60));
         Scanner scanID = new Scanner(System.in);
         
         String SearchID = scanID.nextLine();
         
         for(SeriesModel series: SeriesModels){
             if (SearchID.equals(series.getSeriesId())){
-                System.out.println("Series Found! ");
-                System.out.println("Series Details: ");
-                
-                System.out.println("Series Name: " + series.getSeriesName());
-                System.out.println("Age restriction for " + series.getSeriesName() + ": " + series.getSeriesAge());
-                System.out.println("There are " + series.getSeriesNumberOfEpisodes() + " episodes for " + series.getSeriesName() + ".");
+                found = true;
+                //System.out.println("Series Found! ");
+                //System.out.println("Series Details: ");
+                System.out.println("SERIES ID: " + series.getSeriesId());
+                System.out.println("SERIES NAME: " + series.getSeriesName());
+                System.out.println("SERIES AGE RESTRICTION: " + series.getSeriesAge());
+                System.out.println("SERIES NUMBER OF EPISODES: " + series.getSeriesNumberOfEpisodes());
             }
         }
+        
+        if(!found) System.out.printf("Series with Series Id: %s was not found1\n", SearchID);
+        
+        System.out.println("-".repeat(60));
         
     }
     
