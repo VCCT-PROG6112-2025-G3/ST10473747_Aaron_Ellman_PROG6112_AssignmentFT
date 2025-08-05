@@ -49,6 +49,9 @@ public class TVSeriesApplication {
             else if(MenuChoice.equals("2")){
                 findSeries();
             }
+            else if(MenuChoice.equals("3")){
+                updateSeries();
+            }
 
         }
         else{
@@ -75,7 +78,7 @@ public class TVSeriesApplication {
         
         //continuously prompting user to input valid age restriction until valid
         //TODO: use regex to check the input contains only numbers
-        while (!((Integer.parseInt(SeriesAge) <= 18) && (Integer.parseInt(SeriesAge) > 2))){
+        while (!validAgeRestriction(SeriesAge)){
             System.out.println("You have entered an invalid Series Age!!! "); 
             System.out.println("Please re-enter a valid series age>> ");
             SeriesAge = CaptureScan.nextLine();
@@ -90,6 +93,15 @@ public class TVSeriesApplication {
         
     } 
     
+    public static boolean validAgeRestriction(String ageRestriction){
+        if((Integer.parseInt(ageRestriction) <= 18) && (Integer.parseInt(ageRestriction) > 2)){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+    
     public static void findSeries(){
         boolean found = false;
         System.out.println("Enter the series id to search: ");
@@ -101,8 +113,6 @@ public class TVSeriesApplication {
         for(SeriesModel series: SeriesModels){
             if (SearchID.equals(series.getSeriesId())){
                 found = true;
-                //System.out.println("Series Found! ");
-                //System.out.println("Series Details: ");
                 System.out.println("SERIES ID: " + series.getSeriesId());
                 System.out.println("SERIES NAME: " + series.getSeriesName());
                 System.out.println("SERIES AGE RESTRICTION: " + series.getSeriesAge());
@@ -114,6 +124,34 @@ public class TVSeriesApplication {
         
         System.out.println("-".repeat(60));
         
+    }
+    
+    public static void updateSeries(){
+        Scanner Input = new Scanner(System.in);
+        System.out.println("Enter the series id to update: ");
+        String UpdateID = Input.nextLine();
+        
+        for(SeriesModel series: SeriesModels){
+            String newSeriesAge = "";
+            
+            if (UpdateID.equals(series.getSeriesId())){
+                System.out.println("Enter the series name: ");
+                String newSeriesName = Input.nextLine();
+                
+                while(!validAgeRestriction(newSeriesAge)){
+                System.out.println("Enter the age restriction: ");
+                newSeriesAge = Input.nextLine();
+                }
+                System.out.println("Enter the number of episodes: ");
+                String newSeriesNumEpisodes = Input.nextLine();
+                
+                series.setSeriesName(newSeriesName);
+                series.setSeriesAge(newSeriesAge);
+                series.setSeriesNumberOfEpisodes(newSeriesNumEpisodes);
+                
+            }
+        }
+          
     }
     
     

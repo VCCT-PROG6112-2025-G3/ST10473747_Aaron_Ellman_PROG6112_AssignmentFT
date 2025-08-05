@@ -33,13 +33,25 @@ public class SeriesModel {
     public String getSeriesName() {
         return SeriesName;
     }
+    
+    public void setSeriesName(String newName) {
+        SeriesName = newName;
+    }
 
     public String getSeriesAge() {
         return SeriesAge;
     }
+    
+    public void setSeriesAge(String newAge) {
+        SeriesAge = newAge;
+    }
 
     public String getSeriesNumberOfEpisodes() {
         return SeriesNumberOfEpisodes;
+    }
+    
+    public void setSeriesNumberOfEpisodes(String newnumEpisodes) {
+        SeriesNumberOfEpisodes = newnumEpisodes;
     }
        
 }
