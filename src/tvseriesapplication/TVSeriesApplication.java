@@ -55,6 +55,9 @@ public class TVSeriesApplication {
             else if(MenuChoice.equals("4")){
                 DeleteSeries();
             }
+            else if(MenuChoice.equals("5")){
+                SeriesReport();
+            }
 
         }
         else{
@@ -164,25 +167,49 @@ public class TVSeriesApplication {
         
         
         System.out.printf("Are you sure you want to delete series %s from the system? Yes (y) to delete.\n", IDtoDelete);
+        String Reply = Input.nextLine();
         
-        for(int i = 0; i < SeriesModels.size(); i++){
-            SeriesModel series = SeriesModels.get(i);
-            if(series.getSeriesId().equals(IDtoDelete)){
-                //Deleting the current element fro array seriesmodels when ID's match
-                try{
-                SeriesModels.remove(series);
-                }
-                catch(Exception e){
-                    System.out.println("Could not delete.");
+        if(Reply.equals("y") || Reply.equals("Y")){
+        
+                for(int i = 0; i < SeriesModels.size(); i++){
+                SeriesModel series = SeriesModels.get(i);
+                if(series.getSeriesId().equals(IDtoDelete)){
+                    //Deleting the current element fro array seriesmodels when ID's match
+                    try{
+                    SeriesModels.remove(series);
+                    }
+                    catch(Exception e){
+                        System.out.println("Could not delete.");
+                    }
                 }
             }
+        
+            System.out.println("-".repeat(60));
+            System.out.printf("Series with Series Id: %s WAS deleted!", IDtoDelete);
+            System.out.println("-".repeat(60));
+            
         }
         
-        System.out.println("-".repeat(60));
-        System.out.printf("Series with Series Id: %s WAS deleted!", IDtoDelete);
-        System.out.println("-".repeat(60));
+        
         
     }
+    
+    public static void SeriesReport(){
+        int count = 1;
+        for(SeriesModel series: SeriesModels){
+            System.out.printf("Series %d\n",count);
+            System.out.println("-".repeat(60));
+            System.out.println("SERIES ID: " + series.getSeriesId());
+            System.out.println("SERIES NAME: " + series.getSeriesName());
+            System.out.println("SERIES AGE RESTRICTION: " + series.getSeriesAge());
+            System.out.println("SERIES NUMBER OF EPISODES: " + series.getSeriesNumberOfEpisodes());
+            System.out.println("-".repeat(60));
+            
+            count++;
+        }
+    }
+    
+    
     
     
 }
