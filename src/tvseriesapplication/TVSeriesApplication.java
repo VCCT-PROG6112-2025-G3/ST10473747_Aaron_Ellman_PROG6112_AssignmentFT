@@ -52,6 +52,9 @@ public class TVSeriesApplication {
             else if(MenuChoice.equals("3")){
                 updateSeries();
             }
+            else if(MenuChoice.equals("4")){
+                DeleteSeries();
+            }
 
         }
         else{
@@ -152,6 +155,33 @@ public class TVSeriesApplication {
             }
         }
           
+    }
+    
+    public static void DeleteSeries(){
+        Scanner Input = new Scanner(System.in);
+        System.out.println("Enter the series id to delete:");
+        String IDtoDelete = Input.nextLine();
+        
+        
+        System.out.printf("Are you sure you want to delete series %s from the system? Yes (y) to delete.\n", IDtoDelete);
+        
+        for(int i = 0; i < SeriesModels.size(); i++){
+            SeriesModel series = SeriesModels.get(i);
+            if(series.getSeriesId().equals(IDtoDelete)){
+                //Deleting the current element fro array seriesmodels when ID's match
+                try{
+                SeriesModels.remove(series);
+                }
+                catch(Exception e){
+                    System.out.println("Could not delete.");
+                }
+            }
+        }
+        
+        System.out.println("-".repeat(60));
+        System.out.printf("Series with Series Id: %s WAS deleted!", IDtoDelete);
+        System.out.println("-".repeat(60));
+        
     }
     
     
