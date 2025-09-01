@@ -8,10 +8,7 @@ package tvseriesapplication;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-/**
- *
- * @author aaron
- */
+
 public class TVSeriesApplication {
     static ArrayList<SeriesModel> SeriesModels = new ArrayList<>();
     
