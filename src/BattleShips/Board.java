@@ -1,10 +1,5 @@
 package BattleShips;
 
-//𖦏 - Hit Symbol
-//⦻ - Miss Symbol
-
-
-
 public class Board {
     private final int boardSize = 10;
 
@@ -14,6 +9,10 @@ public class Board {
 
     public String[][] getGrid() {
         return Grid;
+    }
+
+    public int getBoardSize(){
+        return boardSize;
     }
 
     //Types of ships will be denoted by a letter in the board
@@ -31,7 +30,7 @@ public class Board {
 
     private String printCell(String cell) {
 
-        if (cell.equals("") || cell == null) {
+        if (cell == null || cell.equals("")) {
             //print empty spot
             System.out.printf("|~|");
             return "Empty";
@@ -43,12 +42,21 @@ public class Board {
         }
     }
 
-    private boolean checkShot(int row, int col){
+    public boolean checkShot(int x, int y){
         //checking for a previous hit and a miss with 𖦏 and ⦻
-        if (Grid[row][col].equals("\uD81A\uDD8F") || Grid[row][col].equals("⦻")){
+        if (Grid[x][y].equals("\uD81A\uDD8F") || Grid[x][y].equals("⦻")){
             System.out.println("A shot has already been fired here, try again!");
             return false;
         }
+        return true;
+    }
+
+    //only checking for blank because checkShot is used first and checks the other stuff
+    public boolean checkHit(int x, int y){
+        if(Grid[x][y].equals("")){
+            return false;
+        }
+
         return true;
     }
 
@@ -70,7 +78,7 @@ public class Board {
             do{
                 //Question: How to generate a random number java
                 //Answer: "https://www.w3schools.com/java/java_howto_random_number.asp"
-                int randomNum = (int) (Math.random() * 2); //generates random number x where 0 <= x < 2
+                int randomNum = (int)(Math.random() * 2); //generates random number x where 0 <= x < 2
                 Orientation randomOrientation = values[randomNum];
 
                 int x = (int) (Math.random() * boardSize);
