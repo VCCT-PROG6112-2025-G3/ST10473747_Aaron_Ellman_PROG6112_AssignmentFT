@@ -3,17 +3,24 @@ package BattleShips;
 //𖦏 - Hit Symbol
 //⦻ - Miss Symbol
 
+
+
 public class Board {
     private final int boardSize = 10;
 
     //initialising board size for 10x10 grid
-    private String[][] Board = new String[10][10];
+    private String[][] Grid = new String[10][10];
+    private Ship[] ships = {new Carrier(), new Cruiser(), new Destroyer(), new Submarine()};
+
+    public String[][] getGrid() {
+        return Grid;
+    }
 
     //Types of ships will be denoted by a letter in the board
     public void drawBoard(){ //get it to pass in player to also print which players board we're printing
-        System.out.println("Printing the Board");
+        System.out.println("Printing the Grid");
         System.out.println("-".repeat(60));
-        for(String[] row: Board){
+        for(String[] row: Grid){
 
             for(String cell: row){
                 printCell(cell);
@@ -38,11 +45,56 @@ public class Board {
 
     private boolean checkShot(int row, int col){
         //checking for a hit and a miss with 𖦏 and ⦻
-        if (Board[row][col].equals("\uD81A\uDD8F") || Board[row][col].equals("⦻")){
+        if (Grid[row][col].equals("\uD81A\uDD8F") || Grid[row][col].equals("⦻")){
             System.out.println("A shot has already been fired here, try again!");
             return false;
         }
-
         return true;
+    }
+
+    //putting all the ships randomly in valid positions and returning the board
+    public String[][] placeShips(){
+        //looping through the board for each ship
+
+        enum Orientation {
+            VERTICAL,
+            HORIZONTAL
+        }
+
+        Orientation[] values = Orientation.values();
+
+        //Question: How to generate a random number java
+        //Answer: "https://www.w3schools.com/java/java_howto_random_number.asp"
+        int randomNum = (int)(Math.random() * 2); //generates random number x where 0 <= x < 2
+
+
+
+        for(Ship ship: ships){
+            Orientation randomOrientation = values[randomNum];
+            int count = 0;
+
+           int x = (int) (Math.random() * boardSize);
+           int y = (int) (Math.random() * boardSize);
+
+
+            int step = 0;
+            if(randomOrientation == Orientation.HORIZONTAL){
+                step = (x + (ship.getLength())) >= boardSize ? 1: -1;
+
+                for(int i = 0; i < ship.getLength(); i++){
+                    Grid[x + i * step][y] = ship.getSymbol();
+                }
+            }
+            else { //vertical
+                step = (y + (ship.getLength())) >= boardSize ? 1: -1;
+
+                for(int i = 0; i < ship.getLength(); i++){
+                    Grid[x][y + i * step] = ship.getSymbol();
+                }
+            }
+
+        }
+
+        return getGrid();
     }
 }
