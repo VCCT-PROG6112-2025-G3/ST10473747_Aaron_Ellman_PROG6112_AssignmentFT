@@ -44,7 +44,7 @@ public class Board {
     }
 
     private boolean checkShot(int row, int col){
-        //checking for a hit and a miss with 𖦏 and ⦻
+        //checking for a previous hit and a miss with 𖦏 and ⦻
         if (Grid[row][col].equals("\uD81A\uDD8F") || Grid[row][col].equals("⦻")){
             System.out.println("A shot has already been fired here, try again!");
             return false;
@@ -63,38 +63,72 @@ public class Board {
 
         Orientation[] values = Orientation.values();
 
-        //Question: How to generate a random number java
-        //Answer: "https://www.w3schools.com/java/java_howto_random_number.asp"
-        int randomNum = (int)(Math.random() * 2); //generates random number x where 0 <= x < 2
+        for(Ship ship: ships) {
 
+            boolean canPlace;
 
+            do{
+                //Question: How to generate a random number java
+                //Answer: "https://www.w3schools.com/java/java_howto_random_number.asp"
+                int randomNum = (int) (Math.random() * 2); //generates random number x where 0 <= x < 2
+                Orientation randomOrientation = values[randomNum];
 
-        for(Ship ship: ships){
-            Orientation randomOrientation = values[randomNum];
-            int count = 0;
+                int x = (int) (Math.random() * boardSize);
+                int y = (int) (Math.random() * boardSize);
 
-           int x = (int) (Math.random() * boardSize);
-           int y = (int) (Math.random() * boardSize);
+                canPlace = true;
+                int step = 0;
 
+                if (randomOrientation == Orientation.HORIZONTAL) {
+                    step = (x + (ship.getLength())) <= boardSize - 1 ? 1 : -1;
 
-            int step = 0;
-            if(randomOrientation == Orientation.HORIZONTAL){
-                step = (x + (ship.getLength())) >= boardSize ? 1: -1;
+                    for (int i = 0; i < ship.getLength(); i++) {
+                        if (!Grid[x + i * step][y].equals("")) {
+                            canPlace = false;
+                            break;
+                        }
+                        ;
+                    }
 
-                for(int i = 0; i < ship.getLength(); i++){
-                    Grid[x + i * step][y] = ship.getSymbol();
+                    if (canPlace) {
+                        for (int i = 0; i < ship.getLength(); i++) {
+                            Grid[x + i * step][y] = ship.getSymbol();
+                        }
+                    }
+                } else { //vertical
+                    step = (y + (ship.getLength())) <= boardSize - 1 ? 1 : -1;
+
+                    for (int i = 0; i < ship.getLength(); i++) {
+                        if (!Grid[x][y + i * step].equals("")) {
+                            canPlace = false;
+                            break;
+                        }
+                    }
+
+                    if (canPlace) {
+                        for (int i = 0; i < ship.getLength(); i++) {
+                            Grid[x][y + i * step] = ship.getSymbol();
+                        }
+                    }
                 }
-            }
-            else { //vertical
-                step = (y + (ship.getLength())) >= boardSize ? 1: -1;
 
-                for(int i = 0; i < ship.getLength(); i++){
-                    Grid[x][y + i * step] = ship.getSymbol();
-                }
-            }
-
+            } while(!canPlace);
         }
 
+
         return getGrid();
+    }
+
+    //checking for a win
+    public boolean allShipsSunk(String[][] board){
+        for(String[] row: board){
+            for(String cell: row){
+                if(!(cell.equals("\uD81A\uDD8F") || cell.equals("⦻") || cell.equals(""))){
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 }
