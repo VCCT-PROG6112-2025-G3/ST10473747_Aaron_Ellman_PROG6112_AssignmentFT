@@ -9,7 +9,7 @@ public class CPUPlayer extends Player {
         CPUBoard.placeShips();
     }
 
-    public int[] chooseShot(){
+    public int[] chooseShot(Board playerBoard){
         int x,y;
         int[] coords;
 
@@ -20,16 +20,16 @@ public class CPUPlayer extends Player {
 
             coords = new int[]{x,y};
 
-        }while(!CPUBoard.checkShot(x,y));
+        }while(!playerBoard.checkShot(x,y));
 
         return coords;
     }
 
 
     public Board takeShot(Board playerBoard){
-        int[] coords = chooseShot();
+        int[] coords = chooseShot(playerBoard);
 
-        return super.takeShot(coords[0], coords[1], playerBoard);
+        return super.takeShot(coords[0], coords[1], playerBoard, true);
     }
 
 

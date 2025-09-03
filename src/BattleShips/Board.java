@@ -5,7 +5,7 @@ public class Board {
 
     //initialising board size for 10x10 grid
     private String[][] Grid = new String[10][10];
-    private Ship[] ships = {new Carrier(), new Cruiser(), new Destroyer(), new Submarine()};
+    private Ship[] ships = {new Carrier(), new Cruiser(), new Destroyer(), new Submarine(), new BattleShip()};
 
     public String[][] getGrid() {
         return Grid;
@@ -15,9 +15,17 @@ public class Board {
         return boardSize;
     }
 
+    //initialising grid to prevent nullpointerexceptions
+    public Board() {
+        for (int i = 0; i < boardSize; i++) {
+            for (int j = 0; j < boardSize; j++) {
+                Grid[i][j] = "";
+            }
+        }
+    }
+
     //Types of ships will be denoted by a letter in the board
     public void drawBoard(){ //get it to pass in player to also print which players board we're printing
-        System.out.println("Printing the Grid");
         System.out.println("-".repeat(60));
         for(String[] row: Grid){
 
@@ -45,7 +53,6 @@ public class Board {
     public boolean checkShot(int x, int y){
         //checking for a previous hit and a miss with 𖦏 and ⦻
         if (Grid[x][y].equals("\uD81A\uDD8F") || Grid[x][y].equals("⦻")){
-            System.out.println("A shot has already been fired here, try again!");
             return false;
         }
         return true;
@@ -128,8 +135,8 @@ public class Board {
     }
 
     //checking for a win
-    public boolean allShipsSunk(String[][] board){
-        for(String[] row: board){
+    public boolean allShipsSunk(){
+        for(String[] row: getGrid()){
             for(String cell: row){
                 if(!(cell.equals("\uD81A\uDD8F") || cell.equals("⦻") || cell.equals(""))){
                     return false;

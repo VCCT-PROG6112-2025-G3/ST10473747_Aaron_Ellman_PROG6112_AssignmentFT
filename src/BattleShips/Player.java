@@ -20,18 +20,22 @@ public class Player {
         return attackBoard;
     }
 
-    public Board takeShot(int x, int y, Board opponentBoard){
+    public Board takeShot(int x, int y, Board opponentBoard, boolean isCPU){
         if(opponentBoard.checkShot(x, y) && opponentBoard.checkHit(x, y)){
 
             opponentBoard.getGrid()[x][y] = "\uD81A\uDD8F";
             attackBoard.getGrid()[x][y] = "\uD81A\uDD8F";
-            System.out.println("You hit your shot.");
+            if (isCPU){
+                System.out.println("You got hit!");
+            }
             return opponentBoard;
         }
 
         opponentBoard.getGrid()[x][y] = "⦻";
         attackBoard.getGrid()[x][y] = "⦻";
-        System.out.println("You Missed.");
+        if(isCPU) {
+            System.out.println("You didn't get hit!");
+        }
         return opponentBoard;
     }
 }
