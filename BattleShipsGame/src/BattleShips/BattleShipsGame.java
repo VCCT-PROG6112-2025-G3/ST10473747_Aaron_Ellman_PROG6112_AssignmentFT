@@ -23,31 +23,28 @@ public class BattleShipsGame {
             System.out.println("Attack Grid: ");
             player.getAttackBoard().drawBoard();
             wait(1000);
+            
             if (currentTurn == Turn.PLAYER) {
 
                 boolean canShoot = false;
 
                 while (!canShoot) {
-                    wait(750);
-                    System.out.println("Enter spot to fire at(e.g. A5)!");
+                    wait(1000);
+                    System.out.println("Enter spot to fire at(A-J,1-10 e.g.A5)!");
 
                     int[] coords = parseCoords(playerInput.nextLine());
                     int x = coords[0];
                     int y = coords[1];
+                    
+                    
+                    wait(1000);
+                    String result = cpu.getOwnBoard().processShot(x, y);
 
-                    if (cpu.getOwnBoard().checkShot(x, y) && validCoords(x, y, cpu.getOwnBoard())) {
-                        player.takeShot(x, y, cpu.getOwnBoard(), false);
-                        wait(750);
-                        if (cpu.getOwnBoard().checkHit(x, y)) {
-                            System.out.println("Your shot hit one of the enemy's ships!");
-                        } else {
-                            System.out.println("You missed your shot!");
-                        }
-                        canShoot = true;
-                    }
-                    else{
-                        wait(750);
+                    if(result.equals("invalid")) {
                         System.out.println("A shot has already been placed here, try again!");
+                    } else {
+                        player.takeShot(x, y, cpu.getOwnBoard(), false);
+                        canShoot = true;
                     }
 
                 }
@@ -55,9 +52,9 @@ public class BattleShipsGame {
                 currentTurn = Turn.CPU;
             }
             else{
-                wait(750);
+                wait(1000);
                 System.out.println("CPU's turn to fire!");
-                wait(750);
+                wait(1000);
                 cpu.takeShot(player.getOwnBoard());
 
                 currentTurn = Turn.PLAYER;
@@ -74,7 +71,7 @@ public class BattleShipsGame {
         int row = rowChar - 'A';
 
         // -1 because the user can enter up to the actual size of board but indexing starts at 0
-        int col = Character.getNumericValue((input.charAt(1)) - 1);
+        int col = Integer.parseInt(input.substring(1)) - 1;
 
         return new int[]{row,col};
     }

@@ -49,22 +49,21 @@ public class Board {
             return "Occupied";
         }
     }
-
-    public boolean checkShot(int x, int y){
-        //checking for a previous hit and a miss with 𖦏 and ⦻
-        if (Grid[x][y].equals("\uD81A\uDD8F") || Grid[x][y].equals("⦻")){
-            return false;
-        }
-        return true;
-    }
-
-    //only checking for blank because checkShot is used first and checks the other stuff
-    public boolean checkHit(int x, int y){
-        if(Grid[x][y].equals("")){
-            return false;
+    
+    public String processShot(int x, int y) {
+        // Already shot here
+        if (Grid[x][y].equals("X") || Grid[x][y].equals("O")) {
+            return "invalid";
         }
 
-        return true;
+        // Ship present = hit
+        if (!Grid[x][y].equals("")) { // assuming empty string means no ship
+            return "hit";
+        }
+
+        // Otherwise = miss
+        return "miss";
+    
     }
 
     //putting all the ships randomly in valid positions and returning the board
@@ -138,7 +137,7 @@ public class Board {
     public boolean allShipsSunk(){
         for(String[] row: getGrid()){
             for(String cell: row){
-                if(!(cell.equals("\uD81A\uDD8F") || cell.equals("⦻") || cell.equals(""))){
+                if(!(cell.equals("X") || cell.equals("O") || cell.equals(""))){
                     return false;
                 }
             }

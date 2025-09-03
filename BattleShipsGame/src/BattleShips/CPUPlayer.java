@@ -12,15 +12,19 @@ public class CPUPlayer extends Player {
     public int[] chooseShot(Board playerBoard){
         int x,y;
         int[] coords;
-
+        
+        String result;
+        
         do{
 
             x = (int)(Math.random() * CPUBoard.getBoardSize());
             y = (int)(Math.random() * CPUBoard.getBoardSize());
+            
+            result = playerBoard.processShot(x, y);
 
             coords = new int[]{x,y};
 
-        }while(!playerBoard.checkShot(x,y));
+        }while(result.equals("invalid"));
 
         return coords;
     }
