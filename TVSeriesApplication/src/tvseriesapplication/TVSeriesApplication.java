@@ -64,7 +64,7 @@ public class TVSeriesApplication {
                 
                 String seriesID = scan.nextLine();
                 
-                series.findSeries(seriesID);
+                series.searchSeries(seriesID);
             }
             else if(MenuChoice.equals("3")){
                 System.out.println("Enter the series id to update: ");

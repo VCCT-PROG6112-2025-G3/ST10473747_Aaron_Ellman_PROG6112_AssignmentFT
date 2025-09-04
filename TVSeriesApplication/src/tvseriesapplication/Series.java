@@ -3,8 +3,12 @@ package tvseriesapplication;
 import java.util.ArrayList;
 
 public class Series {
+
     private ArrayList<SeriesModel> seriesModels;
     
+    public ArrayList<SeriesModel> getSeriesModels() {
+        return seriesModels;
+    }
     
     public Series(){
         this.seriesModels = new ArrayList<>();
@@ -34,7 +38,7 @@ public class Series {
         }
     }
     
-    public void findSeries(String searchID){
+    public boolean searchSeries(String searchID){
         boolean found = false;
         
         for(SeriesModel series: seriesModels){
@@ -44,13 +48,18 @@ public class Series {
                 System.out.println("SERIES NAME: " + series.getSeriesName());
                 System.out.println("SERIES AGE RESTRICTION: " + series.getSeriesAge());
                 System.out.println("SERIES NUMBER OF EPISODES: " + series.getSeriesNumberOfEpisodes());
+                return found;
             }
         }
         
-        if(!found) System.out.printf("Series with Series Id: %s was not found1\n", searchID);
+        if(!found){ 
+            
+            System.out.printf("Series with Series Id: %s was not found1\n", searchID);
+            return found;
+        }
         
         System.out.println("-".repeat(60));
-        
+        return found;
     }
     
     public void updateSeries(String updateID, String newseriesName, String newSeriesAge, String newseriesNumEpisodes){
