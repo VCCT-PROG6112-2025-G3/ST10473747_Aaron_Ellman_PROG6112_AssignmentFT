@@ -9,7 +9,7 @@ package tvseriesapplication;
  * @author aaron
  */
 
-//Check with lecturer about these all being strings
+//class with attributes for each property of the series, getters and setters
 public class SeriesModel {
     
     public String SeriesId;
@@ -26,6 +26,7 @@ public class SeriesModel {
         
     }
     
+    //accessor methods(getters)
     public String getSeriesId() {
         return SeriesId;
     }
@@ -34,20 +35,21 @@ public class SeriesModel {
         return SeriesName;
     }
     
-    public void setSeriesName(String newName) {
-        SeriesName = newName;
-    }
-
     public String getSeriesAge() {
         return SeriesAge;
     }
     
-    public void setSeriesAge(String newAge) {
-        SeriesAge = newAge;
-    }
-
     public String getSeriesNumberOfEpisodes() {
         return SeriesNumberOfEpisodes;
+    }
+    
+    //mutator methods(setters)
+    public void setSeriesName(String newName) {
+        SeriesName = newName;
+    }
+    
+    public void setSeriesAge(String newAge) {
+        SeriesAge = newAge;
     }
     
     public void setSeriesNumberOfEpisodes(String newnumEpisodes) {

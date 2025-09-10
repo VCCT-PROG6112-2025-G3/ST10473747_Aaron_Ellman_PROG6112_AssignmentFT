@@ -58,6 +58,9 @@ public class PlayerTest {
     }
     
     //testing taking a shot that misses
+    /*NOTE: Cannot test for invalid because that case is offloaded to processShot which is also 
+    tested in BoardTest.java
+    */
     @Test
     public void testTakeShotMiss() {
         System.out.println("takeShot");

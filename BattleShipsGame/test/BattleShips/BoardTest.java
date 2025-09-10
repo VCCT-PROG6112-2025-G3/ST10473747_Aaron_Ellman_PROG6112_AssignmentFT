@@ -113,6 +113,7 @@ public class BoardTest {
     /**
      * Test of allShipsSunk method, of class Board.
      */
+    //testing all cases here
     @Test
     public void testAllShipsSunk() {
         System.out.println("allShipsSunk");

@@ -18,10 +18,10 @@ public class Series {
         
         //continuously prompting user to input valid age restriction until valid
         //TODO: use regex to check the input contains only numbers
-        while (!validAgeRestriction(seriesAge)){
+        /*while (!validAgeRestriction(seriesAge)){
             System.out.println("You have entered an invalid Series Age!!! "); 
             System.out.println("Please re-enter a valid series age>> ");
-        }
+        }*/
         
         SeriesModel newSeries = new SeriesModel(seriesID, seriesName, seriesAge, numEpisodes);
         seriesModels.add(newSeries);
