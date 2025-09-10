@@ -2,6 +2,17 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group/>
+        <group>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/BattleShip.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/Ship.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/BattleShipsGame.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/Carrier.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/Destroyer.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/Submarine.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/Player.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/Cruiser.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/Board.java</file>
+            <file>file:/C:/GitHub/PROG6112_A1/BattleShipsGame/src/BattleShips/CPUPlayer.java</file>
+        </group>
     </open-files>
 </project-private>

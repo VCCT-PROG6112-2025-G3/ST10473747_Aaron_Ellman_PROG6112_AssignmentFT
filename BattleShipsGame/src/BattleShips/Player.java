@@ -11,7 +11,9 @@ public class Player {
 
         this.attackBoard = new Board();
     }
-
+    
+    /*getters that return the board that contains the players ships and
+    the board that shows their attack history*/
     public Board getOwnBoard(){
         return ownBoard;
     }
@@ -20,10 +22,14 @@ public class Player {
         return attackBoard;
     }
 
+    //method to fire the shot given coordinates, and the board to alter
     public Board takeShot(int x, int y, Board opponentBoard, boolean isCPU){
+        //validating the shot first
         String result = opponentBoard.processShot(x, y);
+        
+        //if the shot was valid, and hit we change the board and print a message
         if(result.equals("hit")){
-
+            
             opponentBoard.getGrid()[x][y] = "X";
             attackBoard.getGrid()[x][y] = "X";
             if (isCPU){
@@ -32,6 +38,7 @@ public class Player {
                 System.out.println("You hit your shot!");
             }
         }
+            //if it missed, the boards will be changed and a message will be printed to tell the user
         else if(result.equals("miss")){
             
             opponentBoard.getGrid()[x][y] = "O";
@@ -47,3 +54,7 @@ public class Player {
         return opponentBoard;
     }
 }
+
+//==============================================================================
+//================================END OF FILE===================================
+//==============================================================================

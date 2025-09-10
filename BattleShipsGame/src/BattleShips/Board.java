@@ -65,37 +65,46 @@ public class Board {
         return "miss";
     
     }
-
+    //Asked ChatGPT for help with writing a method that places items randomly in valid positions
+    //*Answer*
     //putting all the ships randomly in valid positions and returning the board
     public String[][] placeShips(){
         //looping through the board for each ship
 
+        //Question: How to create an enum java
+        //Answer: "https://www.w3schools.com/java/java_enums.asp"
         enum Orientation {
             VERTICAL,
             HORIZONTAL
         }
-
+        
+        //getting the orientation values
         Orientation[] values = Orientation.values();
 
         for(Ship ship: ships) {
 
             boolean canPlace;
-
+            
+            // Keep trying until the ship is placed successfully
             do{
                 //Question: How to generate a random number java
                 //Answer: "https://www.w3schools.com/java/java_howto_random_number.asp"
                 int randomNum = (int)(Math.random() * 2); //generates random number x where 0 <= x < 2
                 Orientation randomOrientation = values[randomNum];
-
+                
+                // Generate a random orientation (vertical or horizontal)
                 int x = (int) (Math.random() * boardSize);
                 int y = (int) (Math.random() * boardSize);
 
                 canPlace = true;
                 int step = 0;
 
+                // Handle horizontal placement
                 if (randomOrientation == Orientation.HORIZONTAL) {
+                    // Decide placement direction depending on whether the ship fits
                     step = (x + (ship.getLength())) <= boardSize - 1 ? 1 : -1;
-
+                    
+                    // Check if the space is free for the whole ship
                     for (int i = 0; i < ship.getLength(); i++) {
                         if (!Grid[x + i * step][y].equals("")) {
                             canPlace = false;
@@ -103,22 +112,26 @@ public class Board {
                         }
                         ;
                     }
-
+                    
+                    // if valid place the ship on the grid
                     if (canPlace) {
                         for (int i = 0; i < ship.getLength(); i++) {
                             Grid[x + i * step][y] = ship.getSymbol();
                         }
                     }
                 } else { //vertical
+                    // Decide placement direction depending on whether the ship fits
                     step = (y + (ship.getLength())) <= boardSize - 1 ? 1 : -1;
 
+                    // Check if the space is free for the whole ship
                     for (int i = 0; i < ship.getLength(); i++) {
                         if (!Grid[x][y + i * step].equals("")) {
                             canPlace = false;
                             break;
                         }
                     }
-
+                    
+                    // If valid, place the ship on the grid
                     if (canPlace) {
                         for (int i = 0; i < ship.getLength(); i++) {
                             Grid[x][y + i * step] = ship.getSymbol();
@@ -129,7 +142,7 @@ public class Board {
             } while(!canPlace);
         }
 
-
+        // return the updated board after placing all ships
         return getGrid();
     }
 
@@ -144,7 +157,11 @@ public class Board {
                 }
             }
         }
-
+        
         return true;
     }
 }
+
+//==============================================================================
+//================================END OF FILE===================================
+//==============================================================================

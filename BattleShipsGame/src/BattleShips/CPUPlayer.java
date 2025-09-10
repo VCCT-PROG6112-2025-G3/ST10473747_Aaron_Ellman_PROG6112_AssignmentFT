@@ -12,7 +12,6 @@ public class CPUPlayer extends Player {
         CPUBoard.placeShips();
     }
     
-    //
     public int[] chooseShot(Board playerBoard){
         int x,y;
         int[] coords;
@@ -35,7 +34,7 @@ public class CPUPlayer extends Player {
         return coords;
     }
 
-    //using the parent class's takeshot method to actually take the shot and change the 
+    //using the parent class's takeshot method to actually fire the shot and change the board
     public Board takeShot(Board playerBoard){
         int[] coords = chooseShot(playerBoard);
 
@@ -44,3 +43,7 @@ public class CPUPlayer extends Player {
 
 
 }
+
+//==============================================================================
+//================================END OF FILE===================================
+//==============================================================================
