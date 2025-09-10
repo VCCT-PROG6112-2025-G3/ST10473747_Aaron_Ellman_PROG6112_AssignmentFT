@@ -36,17 +36,15 @@ public class Board {
         }
     }
 
-    private String printCell(String cell) {
+    private void printCell(String cell) {
 
         if (cell == null || cell.equals("")) {
             //print empty spot
             System.out.printf("|~|");
-            return "Empty";
         }
         else {
             //print occupied spot
             System.out.printf("|%s|", cell);
-            return "Occupied";
         }
     }
     
@@ -137,6 +135,7 @@ public class Board {
     public boolean allShipsSunk(){
         for(String[] row: getGrid()){
             for(String cell: row){
+                //if it isnt an X, an O, or blank then it is a ship
                 if(!(cell.equals("X") || cell.equals("O") || cell.equals(""))){
                     return false;
                 }

@@ -31,11 +31,15 @@ public class BattleShipsGame {
                 while (!canShoot) {
                     wait(1000);
                     System.out.println("Enter spot to fire at(A-J,1-10 e.g.A5)!");
-
+                    
                     int[] coords = parseCoords(playerInput.nextLine());
                     int x = coords[0];
                     int y = coords[1];
                     
+                    if(!validCoords(x, y, player.getOwnBoard())){
+                        System.out.println("Coordinates out of bounds, Try Again!");
+                        continue;
+                    }
                     
                     wait(1000);
                     String result = cpu.getOwnBoard().processShot(x, y);
@@ -75,7 +79,8 @@ public class BattleShipsGame {
 
         return new int[]{row,col};
     }
-
+    
+    //checks for valid integer that is between 0 (inclusive) and 10 (exclusive) for both x and y 
     public static boolean validCoords(int x, int y, Board board){
         if(x < board.getBoardSize() && x >= 0 && y < board.getBoardSize() && y >= 0){
             return true;
@@ -84,7 +89,7 @@ public class BattleShipsGame {
         return false;
     }
 
-    //used to slow pace of game to understand what is happening
+    //used to slow pace of game to understand what is happening by imparting a delay
     public static void wait(int ms){
         try{
             Thread.sleep(ms);
