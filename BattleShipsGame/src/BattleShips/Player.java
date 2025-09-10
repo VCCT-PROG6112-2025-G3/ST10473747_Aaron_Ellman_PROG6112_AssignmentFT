@@ -1,10 +1,12 @@
 package BattleShips;
 
 public class Player {
-
+    //attributes for the attacking board and the one with the player's ships
     private Board ownBoard;
     private Board attackBoard;
-
+    
+    
+    //constructor to create a new board for the player, place the ships and create the attack board
     public Player(){
         this.ownBoard = new Board();
         ownBoard.placeShips();
