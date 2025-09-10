@@ -1,15 +1,17 @@
 package tvseriesapplication;
 
-import java.util.ArrayList;
+import java.util.ArrayList; //importing arraylist utility for use of storing all the series
 
 public class Series {
 
     private ArrayList<SeriesModel> seriesModels;
     
+    //accessor(getter) for returning the arraylist that holds each captured series
     public ArrayList<SeriesModel> getSeriesModels() {
         return seriesModels;
     }
     
+    //constructor of series to create the array of seriesmodels
     public Series(){
         this.seriesModels = new ArrayList<>();
     }
@@ -18,10 +20,6 @@ public class Series {
         
         //continuously prompting user to input valid age restriction until valid
         //TODO: use regex to check the input contains only numbers
-        /*while (!validAgeRestriction(seriesAge)){
-            System.out.println("You have entered an invalid Series Age!!! "); 
-            System.out.println("Please re-enter a valid series age>> ");
-        }*/
         
         SeriesModel newSeries = new SeriesModel(seriesID, seriesName, seriesAge, numEpisodes);
         seriesModels.add(newSeries);
@@ -29,6 +27,7 @@ public class Series {
         
     }
     
+    //checking the age restriction is valid(between 2 - exclusive and 18 inclusive)
     public boolean validAgeRestriction(String ageRestriction){
         if((Integer.parseInt(ageRestriction) <= 18) && (Integer.parseInt(ageRestriction) > 2)){
             return true;
@@ -38,6 +37,7 @@ public class Series {
         }
     }
     
+    //searching for a series within the seriesmodels array with the corresponding id and printing its details
     public boolean searchSeries(String searchID){
         boolean found = false;
         
@@ -51,17 +51,20 @@ public class Series {
                 return found;
             }
         }
-        
+        //when the series is not found for whatever reason the message gets printed
         if(!found){ 
             
             System.out.printf("Series with Series Id: %s was not found1\n", searchID);
             return found;
         }
-        
+       
         System.out.println("-".repeat(60));
         return found;
     }
     
+    /*method to update the series chosen, found by matching id's 
+    and gettin user input for updated values
+    */
     public void updateSeries(String updateID, String newseriesName, String newSeriesAge, String newseriesNumEpisodes){
         
         for(SeriesModel series: seriesModels){
@@ -77,6 +80,8 @@ public class Series {
           
     }
     
+    /*deleting the series by searching for the id in the array and matching it 
+    and only deleting if the users makes a confirmation*/
     public void DeleteSeries(String idtoDelete, String reply){
         
         
@@ -94,7 +99,8 @@ public class Series {
                     }
                 }
             }
-        
+            
+            //printing to show successful deletion
             System.out.println("-".repeat(60));
             System.out.printf("Series with Series Id: %s WAS deleted!\n", idtoDelete);
             System.out.println("-".repeat(60));
@@ -103,6 +109,7 @@ public class Series {
           
     }
     
+    //prints a report for each series by looping through them and printing each attribute and its value
     public void seriesReport(){
         int count = 1;
         for(SeriesModel series: seriesModels){
@@ -119,3 +126,7 @@ public class Series {
     }
     
 }
+
+//==============================================================================
+//================================END OF FILE===================================
+//==============================================================================

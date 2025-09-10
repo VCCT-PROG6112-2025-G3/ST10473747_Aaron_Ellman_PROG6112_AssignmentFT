@@ -11,10 +11,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-/**
- *
- * @author aaron
- */
+
 public class SeriesTest {
     
     public SeriesTest() {
@@ -60,7 +57,7 @@ public class SeriesTest {
     @Test
     public void TestSeriesAgeRestriction_SeriesAgeInValid() {
         
-        //testing valid ages within the range of 2(exclusive) to 18(inclusive)
+        //testing invalid ages outside valid the range of 2(exclusive) to 18(inclusive)
         Series instance = new Series();
         boolean expResult = false;
         
@@ -78,6 +75,7 @@ public class SeriesTest {
     /**
      * Tests of findSeries method, of class Series.
      */
+    //testing that the method actually finds series
     @Test
     public void TestSearchSeries() {
         
@@ -95,6 +93,7 @@ public class SeriesTest {
         
     }
     
+    //testing when the method doesnt finds series
     @Test
     public void TestSearchSeries_SeriesNotFound() {
         
@@ -116,6 +115,7 @@ public class SeriesTest {
     /**
      * Test of updateSeries method, of class Series.
      */
+    //testing proper updates testing each part of the update; name, age and num episodes
     @Test
     public void TestUpdateSeries() {
         
@@ -143,6 +143,10 @@ public class SeriesTest {
     /**
      * Tests of DeleteSeries method, of class Series.
      */
+    /*testing the series gets deleted from the array by checking its length has decreased
+    and checking that the remaining series are/is the correct one, ensuring the correct 
+    one was deleted
+    */
     @Test
     public void TestDeleteSeries() {
         
@@ -167,6 +171,7 @@ public class SeriesTest {
         
     }
     
+    //testing the deletion of a series when the wrong id is given
     @Test
     public void TestDeleteSeries_SeriesNotFound() {
         
@@ -185,7 +190,9 @@ public class SeriesTest {
         assertEquals("2", instance.getSeriesModels().get(1).getSeriesId());
         
     }
-
-
-    
+   
 }
+
+//==============================================================================
+//================================END OF FILE===================================
+//==============================================================================
