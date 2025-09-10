@@ -98,9 +98,9 @@ This project allows a player to play against a CPU, taking turns to attack each 
 
 | Ship Type      | Symbol |
 |----------------|--------|
-| Carrier        | C      |
+| Carrier        | A      |
 | Battleship     | B      |
-| Cruiser        | R      |
+| Cruiser        | C      |
 | Submarine      | S      |
 | Destroyer      | D      |
 
