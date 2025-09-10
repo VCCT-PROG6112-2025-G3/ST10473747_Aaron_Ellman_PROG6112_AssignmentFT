@@ -36,6 +36,7 @@ public class Board {
         }
     }
 
+    //taking a variable of type string as input to print it
     private void printCell(String cell) {
 
         if (cell == null || cell.equals("")) {
@@ -48,6 +49,7 @@ public class Board {
         }
     }
     
+    //processing the shot, whether it hit, missed or on a previous shot
     public String processShot(int x, int y) {
         // Already shot here
         if (Grid[x][y].equals("X") || Grid[x][y].equals("O")) {
@@ -133,6 +135,7 @@ public class Board {
 
     //checking for a win
     public boolean allShipsSunk(){
+        //looping through each row in the board
         for(String[] row: getGrid()){
             for(String cell: row){
                 //if it isnt an X, an O, or blank then it is a ship

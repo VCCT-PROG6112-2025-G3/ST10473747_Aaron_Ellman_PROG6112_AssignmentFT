@@ -71,6 +71,8 @@ public class BoardTest {
         
         testBoard.placeShips();
         
+        //Asked Chatgpt: How to store the ships symbol and respecitve count
+        //*Answer*
         HashMap<String, Integer> shipcellCounts = new HashMap<>();
         shipcellCounts.put("C", 0); 
         shipcellCounts.put("A", 0);
@@ -78,7 +80,7 @@ public class BoardTest {
         shipcellCounts.put("D", 0); 
         shipcellCounts.put("B", 0); 
         
-        //Asked Chatgpt: How to chnage values in a HashMap java
+        //Asked Chatgpt: How to change values in a HashMap java
         //Answer: map.put("apple", map.get("apple") + 1);
         for(String[] row: testBoard.getGrid()){
             for(String cell: row){
@@ -90,6 +92,11 @@ public class BoardTest {
             }
         }
         
+        
+        /*creating array of Ships including each type of ship, looping through each ship and testing
+        to see whether the length of the ship is equal to the number of its symbol on the board 
+        */
+   
         Ship[] ships = {new Carrier(), new Cruiser(), new Destroyer(), new Submarine(), new BattleShip()};
         
         for(Ship ship: ships){
