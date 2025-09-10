@@ -114,14 +114,15 @@ public class TVSeriesApplication {
             else if(MenuChoice.equals("5")){ //choice 4 - printing a report of the series
                 series.seriesReport();
             }
-
-        }
-        else{ //stopping the program if any other input is chosen in the menu
+            else{ //stopping the program if any other input is chosen in the menu
             System.out.println("Exiting Application...");
             
             running = false;       
             System.exit(0);
         }
+
+        }
+        
         
     }
         
